@@ -1,0 +1,17 @@
+{
+  "name": "Matti Vs The Mice",
+  "short_name": "Matti v Mice",
+  "description": "Cold spots, draughts and home improvement plans on a 3D map of the house.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d2b3a",
+  "theme_color": "#1d2b3a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

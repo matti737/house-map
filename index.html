@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2b3a">
+  <meta name="description" content="Cold spots, draughts and home improvement plans on a 3D map of the house.">
+  <title>Matti Vs The Mice</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="title">Matti <span>vs</span> the Mice</h1>
+    <button class="icon-btn" id="menu-btn" aria-label="Backup and settings" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </header>
+
+  <main id="views">
+    <section class="view" id="view-map" data-tab="map" aria-labelledby="tab-map">
+      <div class="placeholder">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 12l24 18v24H8z"/><path d="M8 42h48M24 54V42M40 54V42"/></svg>
+        <h2>House map</h2>
+        <p>The 3D house comes here. First the rooms are drawn per floor (build step 2), then shown in 3D (step 3).</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-pins" data-tab="pins" aria-labelledby="tab-pins" hidden>
+      <div class="list-head">
+        <h2>Pins</h2>
+        <span class="count" id="pin-count">0</span>
+      </div>
+      <div class="placeholder small">
+        <p>No pins yet. Cold spots, draughts and mouse signs will be listed here once they can be placed on the map (step 4).</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-plans" data-tab="plans" aria-labelledby="tab-plans" hidden>
+      <div class="list-head">
+        <h2>Plans</h2>
+        <span class="count" id="plan-count">0</span>
+      </div>
+      <div class="placeholder small">
+        <p>No plans yet. Home improvement jobs, costs and quick wins come here (step 6).</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-map" data-tab="map" aria-selected="true" aria-controls="view-map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>
+      <span>Map</span>
+    </button>
+    <button role="tab" id="tab-pins" data-tab="pins" aria-selected="false" aria-controls="view-pins">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+      <span>Pins</span>
+    </button>
+    <button role="tab" id="tab-plans" data-tab="plans" aria-selected="false" aria-controls="view-plans">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+      <span>Plans</span>
+    </button>
+  </nav>
+
+  <dialog id="menu" class="sheet" aria-labelledby="menu-title">
+    <form method="dialog" class="sheet-inner">
+      <div class="sheet-head">
+        <h2 id="menu-title">Backup</h2>
+        <button class="icon-btn" value="close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <p class="muted">Everything is stored on this phone only. Export a backup now and then, and keep it somewhere safe (Drive, e-mail to yourself).</p>
+      <dl class="facts">
+        <dt>Last backup</dt><dd id="last-backup">never</dd>
+        <dt>Contents</dt><dd id="data-summary">-</dd>
+        <dt>Storage</dt><dd id="storage-status">-</dd>
+      </dl>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="export-btn">Export backup</button>
+        <label class="btn" for="import-file">Import backup</label>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <p class="muted tiny" id="app-version"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
