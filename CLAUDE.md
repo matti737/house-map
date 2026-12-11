@@ -2,7 +2,7 @@
 
 ## What this is and who uses it
 
-A personal tool for one person (the owner of the house), used on their Android phone. It maps cold spots and draughts in their 2-floor house on a simple 3D model, and doubles as a home improvement planner. The name is a joke from the original idea (mice + cold); in practice the cold-spot hunting is the main feature and mice are only a minor pin type.
+A personal tool for one person (the owner of the house), used on their Android phone. It maps cold spots and draughts in their 2-floor house on a simple 3D model, and doubles as a home improvement planner. The app is called House Map (it started as "Matti Vs The Mice", a joke from the original idea: mice + cold; the repo, folder and internal storage ids still use that name). In practice the cold-spot hunting is the main feature and mice are only a minor pin type.
 
 ## Decisions already made (from the Idea Wall thread)
 

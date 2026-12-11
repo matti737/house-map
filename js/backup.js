@@ -2,6 +2,7 @@
 
 import { DATA_STORES, getAll, replaceAll, setSetting } from './db.js';
 
+// Internal id from the app's first name; kept so older backups still import.
 export const BACKUP_APP = 'matti-vs-the-mice';
 export const BACKUP_FORMAT = 1;
 
@@ -33,7 +34,7 @@ export async function exportBackup() {
   const json = JSON.stringify(backup);
   const blob = new Blob([json], { type: 'application/json' });
   const stamp = backup.exportedAt.slice(0, 16).replace('T', '_').replace(':', '');
-  const name = `matti-vs-the-mice-backup-${stamp}.json`;
+  const name = `house-map-backup-${stamp}.json`;
 
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -57,7 +58,7 @@ export async function readBackupFile(file) {
     throw new Error('That file is not a backup (not valid JSON).');
   }
   if (!backup || backup.app !== BACKUP_APP || typeof backup.data !== 'object') {
-    throw new Error('That file is not a Matti Vs The Mice backup.');
+    throw new Error('That file is not a House Map backup.');
   }
   if (backup.format > BACKUP_FORMAT) {
     throw new Error('This backup was made by a newer version of the app. Update the app first.');

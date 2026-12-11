@@ -8,6 +8,7 @@
 //   photos   - { id, blob, type }                     photo blobs, referenced by id from pins/plans
 //   settings - { key, value }                         small app settings (e.g. lastBackupAt)
 
+// Internal id from the app's first name; renaming it would orphan the data already on the phone.
 const DB_NAME = 'matti-vs-the-mice';
 const DB_VERSION = 1;
 

@@ -1,4 +1,4 @@
-# Matti Vs The Mice
+# House Map
 
 A phone app for hunting down the cold spots in our 2-floor house, on a simple 3D model of the house. You measure surfaces with an IR thermometer, drop pins, and the app turns the readings into a weather-independent temperature factor, so the coldest spots stand out. On the same 3D map you plan home improvements (status, cost, priority) and check afterwards whether a fix actually worked. Mice are a side note: a simple "mouse sign" pin.
 
