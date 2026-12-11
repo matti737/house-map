@@ -1,7 +1,9 @@
 import { openDb, count, getSetting } from './db.js';
 import { exportBackup, readBackupFile, restoreBackup, summarize } from './backup.js';
+import { toast } from './ui.js';
+import { createPlanEditor } from './plan/editor.js';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 
 const TABS = ['map', 'pins', 'plans'];
 const $ = (sel) => document.querySelector(sel);
@@ -37,17 +39,10 @@ for (const btn of document.querySelectorAll('.tabbar [role=tab]')) {
 }
 window.addEventListener('popstate', () => showTab(currentHashTab()));
 
-// ---------- Toast ----------
+// ---------- Map tab: house editor ----------
 
-let toastTimer;
-export function toast(msg, { error = false, ms = 3000 } = {}) {
-  const el = $('#toast');
-  el.textContent = msg;
-  el.classList.toggle('error', error);
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
-}
+const planEditor = createPlanEditor($('#view-map'));
+document.addEventListener('tabchange', (e) => { if (e.detail.tab === 'map') planEditor.render(); });
 
 // ---------- Counts and backup menu ----------
 
@@ -147,7 +142,9 @@ async function start() {
     navigator.storage.persisted().then((p) => p || navigator.storage.persist()).catch(() => {});
   }
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  // On localhost the offline cache is off (fresh files while developing); add ?sw to test it.
+  const devHost = location.hostname === 'localhost' && !new URLSearchParams(location.search).has('sw');
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !devHost) {
     navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Service worker not registered', err));
   }
 }

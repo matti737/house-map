@@ -31,8 +31,8 @@ Doesn't:
 
 - Live app: https://matti737.github.io/house-map/ (GitHub Pages, served from `main` of the public repo github.com/matti737/house-map). Open it in Chrome on the phone and choose "Add to home screen" / "Install app". Pushing to `main` updates it; the installed app picks up the new version on its next launch.
 
-- On this PC: `powershell -ExecutionPolicy Bypass -File tools/serve.ps1`, then open http://localhost:8080/. Plain HTML/CSS/JS modules, no build step.
-- Files: `index.html`, `css/app.css`, `js/app.js` (tabs, backup menu), `js/db.js` (IndexedDB stores: floors, rooms, pins, plans, photos, settings), `js/backup.js` (JSON export/import, photos as data URLs), `sw.js` (offline cache; bump `CACHE` and add new files to `SHELL` when files are added), `manifest.webmanifest`, `icons/` (made by `tools/make-icons.ps1`).
+- On this PC: `powershell -ExecutionPolicy Bypass -File tools/serve.ps1`, then open http://localhost:8080/. Plain HTML/CSS/JS modules, no build step. The offline cache is off on localhost so edits show straight away; open http://localhost:8080/?sw to test it.
+- Files: `index.html`, `css/app.css`, `js/app.js` (tabs, backup menu), `js/ui.js` (toast, bottom-sheet forms), `js/house.js` (floors, rooms, windows/doors data), `js/plan/editor.js` (2D house editor in the Map tab), `js/plan/geometry.js` (polygon maths, metres), `js/db.js` (IndexedDB stores: floors, rooms, pins, plans, photos, settings), `js/backup.js` (JSON export/import, photos as data URLs), `sw.js` (offline cache; bump `CACHE` and add new files to `SHELL` when files are added), `manifest.webmanifest`, `icons/` (made by `tools/make-icons.ps1`).
 
 ## Build list
 
