@@ -29,6 +29,8 @@ Doesn't:
 
 ## Running it
 
+- Live app: https://matti737.github.io/matti-vs-the-mice/ (GitHub Pages, served from `main` of the public repo github.com/matti737/matti-vs-the-mice). Open it in Chrome on the phone and choose "Add to home screen" / "Install app". Pushing to `main` updates it; the installed app picks up the new version on its next launch.
+
 - On this PC: `powershell -ExecutionPolicy Bypass -File tools/serve.ps1`, then open http://localhost:8080/. Plain HTML/CSS/JS modules, no build step.
 - Files: `index.html`, `css/app.css`, `js/app.js` (tabs, backup menu), `js/db.js` (IndexedDB stores: floors, rooms, pins, plans, photos, settings), `js/backup.js` (JSON export/import, photos as data URLs), `sw.js` (offline cache; bump `CACHE` and add new files to `SHELL` when files are added), `manifest.webmanifest`, `icons/` (made by `tools/make-icons.ps1`).
 
@@ -45,7 +47,6 @@ Doesn't:
 
 ## Open questions
 
-- Where does the app live (GitHub Pages or other https host)? Decide in step 1.
 - Cost: a range while planning plus the actual amount, or one number?
 - Re-measure reminder, or just a flag on the pin?
 - Floor plan found yet? Without it, step 2 starts from measured room sizes.

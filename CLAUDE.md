@@ -16,6 +16,7 @@ A personal tool for one person (the owner of the house), used on their Android p
 - Plans: one job on the house, attached to a surface or a group of pins. Category (draught-proofing, insulation, windows/doors, heating, mouse-proofing, other), status (idea > planned > in progress > done, plus dropped), cost range while planning + actual when done, DIY/contractor switch, priority set by the user plus an automatic impact hint from linked pins (worst f + draught strength). Quick wins list = high impact, low cost.
 - After a plan is done: linked pins get a re-measure flag; on the next cold day (outdoor at least 10 degrees below indoor, from the forecast) a reminder; plan card shows f before and after.
 - Units: metric, EUR, Celsius.
+- Hosting: GitHub Pages from the public repo matti737/matti-vs-the-mice (branch `main`, root). The repo is public, so never commit house data, backups, photos or the location.
 
 ## Constraints and things that are out of scope
 
