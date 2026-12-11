@@ -37,7 +37,7 @@ Doesn't:
 ## Build list
 
 - [x] 1. App shell: home-screen web app, offline, tabs Map / Pins / Plans, backup export/import
-- [ ] 2. House editor: rooms per floor on a grid; optional floor-plan photo as tracing background
+- [x] 2. House editor: rooms per floor on a grid; optional floor-plan photo as tracing background
 - [ ] 3. 3D view (three.js): extruded walls, orbit/zoom, floor switch, tap a surface to get a position
 - [ ] 4. Pins: cold (with f), draught, mouse sign; photo; outdoor temp from Open-Meteo
 - [ ] 5. Pin colouring by f, filters (type, floor, last 30 days), coldest-spots list
