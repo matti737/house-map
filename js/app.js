@@ -3,7 +3,7 @@ import { exportBackup, readBackupFile, restoreBackup, summarize } from './backup
 import { toast } from './ui.js';
 import { createPlanEditor } from './plan/editor.js';
 
-export const APP_VERSION = '0.2.0';
+export const APP_VERSION = '0.3.0';
 
 const TABS = ['map', 'pins', 'plans'];
 const $ = (sel) => document.querySelector(sel);

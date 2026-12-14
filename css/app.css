@@ -249,3 +249,32 @@ h2 { font-size: 1.15rem; }
 @media (prefers-color-scheme: dark) {
   :root { --room: rgba(90,162,236,.08); --room-sel: rgba(90,162,236,.2); }
 }
+
+/* ---------- 2D / 3D switch and the 3D view ---------- */
+.view-toggle { display: flex; flex: none; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--surface); }
+.view-toggle button { border: 0; background: none; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 600; padding: 7px 11px; cursor: pointer; }
+.view-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.mode-3d .plan-svg, .mode-3d .plan-fabs, .mode-3d .plan-panel,
+.mode-3d [data-act=photo], .mode-3d [data-act=floor] { display: none; }
+
+.view3d { position: absolute; inset: 0; }
+.view3d[hidden] { display: none; }
+.view3d-stage { position: absolute; inset: 0; }
+.view3d-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.fabs3d { position: absolute; right: 12px; bottom: calc(var(--panel3d-h, 64px) + 20px); z-index: 2; display: flex; gap: 10px; }
+.fab[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.panel3d {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2;
+  padding: 8px 10px 10px; border-radius: 14px; background: var(--surface);
+  box-shadow: 0 4px 18px rgba(0,0,0,.2); border: 1px solid var(--line);
+}
+.panel3d .hint { margin: 6px 0 0; color: var(--muted); font-size: .86rem; }
+.panel3d p.hint:only-child { margin: 0; }
+.panel3d .icon-btn { width: 36px; height: 36px; }
+
+/* Compact top bar so 2D/3D, both floors and the two tools fit a phone */
+.plan-top { gap: 6px; padding-left: 8px; padding-right: 2px; }
+.plan-top .chip { padding: 7px 11px; font-size: .86rem; }
+.plan-top .icon-btn { width: 38px; height: 40px; }
+.view-toggle button { padding: 7px 9px; }

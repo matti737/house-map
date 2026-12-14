@@ -9,7 +9,7 @@ import {
   loadFloors, saveFloor, deleteFloor, loadRooms, saveRoom, deleteRoom, newRoom, newOpening,
   openingsAfterInsert, openingsAfterRemove, DEFAULT_HEIGHT,
 } from '../house.js';
-import { get, put, remove, newId } from '../db.js';
+import { get, getAll, put, remove, newId, getSetting, setSetting } from '../db.js';
 import { toast, esc, formSheet, confirmSheet } from '../ui.js';
 
 const GRID = 0.05;        // snap step in metres
@@ -33,6 +33,8 @@ export function createPlanEditor(root) {
   root.innerHTML = `
     <div class="plan">
       <div class="plan-top">
+        <div class="view-toggle" role="group" aria-label="View">
+          <button data-view="2d" aria-pressed="true">2D</button><button data-view="3d" aria-pressed="false">3D</button></div>
         <div class="floor-chips" role="tablist" aria-label="Floors"></div>
         <button class="icon-btn" data-act="photo" aria-label="Floor-plan photo">${icon('photo')}</button>
         <button class="icon-btn" data-act="floor" aria-label="Floor settings">${icon('gear')}</button>
@@ -46,6 +48,14 @@ export function createPlanEditor(root) {
         <button class="fab primary" data-act="add-room">${icon('plus')}<span>Room</span></button>
       </div>
       <div class="plan-panel"></div>
+      <div class="view3d" hidden>
+        <div class="view3d-stage"></div>
+        <div class="fabs3d">
+          <button class="fab" data-act="ceilings" aria-pressed="false">Ceilings</button>
+          <button class="fab" data-act="reset3d" aria-label="Reset the 3D view">${icon('fit')}</button>
+        </div>
+        <div class="panel3d"></div>
+      </div>
     </div>`;
 
   const $ = (s) => root.querySelector(s);
@@ -581,8 +591,11 @@ export function createPlanEditor(root) {
     const chip = e.target.closest('[data-floor]');
     if (chip) {
       if (chip.dataset.floor !== state.floorId) { state.floorId = chip.dataset.floor; await loadFloor(); }
+      if (state.is3d) await show3d();
       return;
     }
+    const viewBtn = e.target.closest('[data-view]');
+    if (viewBtn) { await setView(viewBtn.dataset.view); return; }
     const btn = e.target.closest('[data-act]');
     if (!btn || btn.disabled) return;
     const act = btn.dataset.act;
@@ -590,6 +603,13 @@ export function createPlanEditor(root) {
     try {
       switch (act) {
         case 'undo': await undo(); break;
+        case 'ceilings': {
+          const on = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(on));
+          viewer.setCeilings(on);
+          break;
+        }
+        case 'reset3d': viewer.reset(); break;
         case 'fit': fit(); render(); break;
         case 'add-room': await addRoom(); break;
         case 'deselect': state.sel = null; render(); break;
@@ -904,20 +924,93 @@ export function createPlanEditor(root) {
     render();
   }
 
+  // ---------- 3D view ----------
+  let viewer = null;
+  const panel3d = $('.panel3d');
+
+  async function setView(v) {
+    const want3d = v === '3d';
+    for (const b of root.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+    root.querySelector('.plan').classList.toggle('mode-3d', want3d);
+    $('.view3d').hidden = !want3d;
+    state.is3d = want3d;
+    setSetting('mapView', v);
+    if (want3d) {
+      if (state.mode !== 'edit') setMode('edit');
+      await show3d();
+    } else {
+      render();
+    }
+  }
+
+  async function show3d() {
+    if (!viewer) {
+      try {
+        const { createViewer } = await import('../view3d/viewer.js');
+        viewer = createViewer($('.view3d-stage'), { onPick: renderPanel3d });
+      } catch (err) {
+        console.error(err);
+        toast('The 3D view could not start on this phone: ' + err.message, { error: true, ms: 6000 });
+        return setView('2d');
+      }
+    }
+    await viewer.show(state.floorId);
+    renderPanel3d(null);
+  }
+
+  function renderPanel3d(info) {
+    if (!info) {
+      panel3d.innerHTML = state.rooms.length || state.below.length
+        ? '<p class="hint">One finger turns the house, two fingers zoom and move. Tap a wall, floor, window or door to pick a spot. Floors above this one are hidden.</p>'
+        : '<p class="hint">No rooms on this floor yet. Draw them in <b>2D</b> first.</p>';
+      return sizePanel3d();
+    }
+    const names = { wall: 'Wall', floor: 'Floor', ceiling: 'Ceiling', window: 'Window', door: 'Door' };
+    let where = '';
+    if (info.edge !== undefined) {
+      const o = info.openingId && info.room.openings.find((x) => x.id === info.openingId);
+      where = `${o ? `in wall A-B, ` : 'wall A-B, '}${formatM(info.along)} m from A, ${formatM(info.pos[2])} m up`;
+    } else {
+      where = `${info.floor.name}`;
+    }
+    panel3d.innerHTML = `<div class="panel-head"><div><b>${names[info.kind]}</b> <span class="muted">${esc(info.room.name)}</span></div>
+      <button class="icon-btn" data-act="clear-pick" aria-label="Clear">${icon('close')}</button></div>
+      <p class="hint">${where}</p>`;
+    sizePanel3d();
+  }
+
+  function sizePanel3d() {
+    root.querySelector('.plan').style.setProperty('--panel3d-h', `${panel3d.offsetHeight}px`);
+  }
+
+  root.addEventListener('click', (e) => {
+    if (e.target.closest('[data-act=clear-pick]')) { viewer?.clearPick(); renderPanel3d(null); }
+  });
+
   // ---------- keep in step with the rest of the app ----------
   new ResizeObserver(() => {
     const f = floor();
     if (f && !state.fitted[f.id] && size().w) { fit(); state.fitted[f.id] = true; }
     render();
   }).observe(svg);
-  document.addEventListener('datachange', () => { state.fitted = {}; load(false); });
+  document.addEventListener('datachange', async () => {
+    state.fitted = {};
+    await load(false);
+    if (state.is3d) await show3d();
+  });
 
-  load(false).catch((err) => {
+  (async () => {
+    await load(false);
+    // Open in 3D when there is a house to look at, unless 2D was chosen last time.
+    const anyRooms = (await getAll('rooms')).length > 0;
+    const last = await getSetting('mapView', null);
+    if (anyRooms && last !== '2d') await setView('3d');
+  })().catch((err) => {
     console.error(err);
     toast('Could not load the house: ' + err.message, { error: true });
   });
 
-  return { render, reload: () => load(true) };
+  return { render: () => (state.is3d ? viewer?.render() : render()), reload: () => load(true) };
 }
 
 // Downscale a photo so the plan stays light (and backups small). Returns a JPEG blob.

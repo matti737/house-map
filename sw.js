@@ -1,7 +1,7 @@
 // Offline support. App files are served from the cache straight away and refreshed in the
 // background, so a new version shows up on the next launch. Bump CACHE when files are added.
 
-const CACHE = 'mvtm-v3';
+const CACHE = 'mvtm-v4';
 const SHELL = [
   './',
   'index.html',
@@ -14,6 +14,11 @@ const SHELL = [
   'js/house.js',
   'js/plan/geometry.js',
   'js/plan/editor.js',
+  'js/view3d/house3d.js',
+  'js/view3d/viewer.js',
+  'vendor/three/three.module.js',
+  'vendor/three/three.core.js',
+  'vendor/three/OrbitControls.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
